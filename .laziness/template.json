@@ -2,7 +2,12 @@
 	"name": "React Start app",
 	"description": "A server-rendered TanStack Start app for anything with data: typed server functions with zod, Tailwind CSS, and translations ready for more languages. The demo is removed when your app is built. Deploys to Node, Vercel, Netlify, or Cloudflare.",
 	"image": ".laziness/cover.png",
-	"tags": ["app", "ssr", "react", "server-functions"],
+	"tags": [
+		"app",
+		"ssr",
+		"react",
+		"server-functions"
+	],
 	"prompts": [
 		"A booking app where customers pick a date and time slot",
 		"An expense tracker with categories and monthly totals",
@@ -18,13 +23,50 @@
 				"question": "Which languages should the site have?",
 				"multiSelect": true,
 				"options": [
-					{ "label": "English only", "description": "Add more later by asking" },
-					{ "label": "Vietnamese", "description": "vi" },
-					{ "label": "Japanese", "description": "ja" },
-					{ "label": "Chinese", "description": "zh" }
+					{
+						"label": "English only",
+						"description": "Add more later by asking"
+					},
+					{
+						"label": "Spanish",
+						"description": "es"
+					},
+					{
+						"label": "French",
+						"description": "fr"
+					},
+					{
+						"label": "German",
+						"description": "de"
+					}
+				]
+			},
+			{
+				"id": "more_locales",
+				"header": "More languages",
+				"question": "Any of these as well? Type any other language under Other.",
+				"multiSelect": true,
+				"optional": true,
+				"options": [
+					{
+						"label": "Chinese",
+						"description": "zh"
+					},
+					{
+						"label": "Japanese",
+						"description": "ja"
+					},
+					{
+						"label": "Korean",
+						"description": "ko"
+					},
+					{
+						"label": "Portuguese",
+						"description": "pt"
+					}
 				]
 			}
 		],
-		"instructions": "`locales`: the app starts in English. For every other language picked or typed, add it with the add-locale skill (two-letter codes only: vi, ja, zh, ...); for \"English only\" change nothing."
+		"instructions": "`locales` and `more_locales`: the app starts in English. For every other language picked or typed in either answer, add it with the add-locale skill (two-letter codes: es, fr, de, zh, ja, ko, pt, ...); when \"English only\" is the only answer, change nothing."
 	}
 }
