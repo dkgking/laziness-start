@@ -91,3 +91,8 @@ Step-by-step guides in `.claude/skills/` (also at `.agents/skills/`, the same fo
 | UI text and translations (house rules) | `.claude/skills/i18n-lingui/SKILL.md` |
 | Client-side global state (Zustand) | `.claude/skills/zustand-store/SKILL.md` |
 | Deploy (Node, Vercel, Netlify, Cloudflare) | `.claude/skills/deploy/SKILL.md` |
+| Review React code for speed (waterfalls, bundle size, re-renders) | `.claude/skills/vercel-react-best-practices/SKILL.md` |
+| Shape components (compound components, variants, context) | `.claude/skills/vercel-composition-patterns/SKILL.md` |
+| Review the UI (accessibility, forms, focus, motion) | `.claude/skills/web-design-guidelines/SKILL.md` |
+
+The three Vercel guides above are general advice: this project's rules (`.claude/rules/`) and its own guides win where they differ. The rules that do not fit this project were taken out of the copy (hand-written `memo` under the React Compiler, Next.js-only APIs: its `NOTICE.md` lists them). Never add a library a rule names (SWR, `better-all`, `lru-cache`) when the project has none.
