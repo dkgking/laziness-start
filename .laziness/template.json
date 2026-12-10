@@ -68,5 +68,16 @@
 			}
 		],
 		"instructions": "`locales` and `more_locales`: the app starts in English. For every other language picked or typed in either answer, add it with the add-locale skill (two-letter codes: es, fr, de, zh, ja, ko, pt, ...); when \"English only\" is the only answer, change nothing."
+	},
+	"brief": {
+		"expand": [
+			"The todo example and the demo home page removed in this round with the remove-example skill.",
+			"Each page as a route under src/routes/{-$locale}/, with what it loads and what it lets the user do; data read and saved through server functions in src/server/, their input checked with zod (the add-server-function skill).",
+			"Each page's title and description through seo(), and every visible word through Lingui."
+		],
+		"gaps": [
+			"The todo example removed with the remove-example skill.",
+			"Every visible word through Lingui, even when the spec writes it in code."
+		]
 	}
 }
