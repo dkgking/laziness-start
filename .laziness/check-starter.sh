@@ -24,7 +24,7 @@ found=$(printf '%s\n' "$found" | grep -Ev '^\./(out|build|dist|coverage)/' || tr
 # The marker wins over any other answer: a folder grep could not read must
 # not hide a starter page it did find.
 if [ -n "$found" ]; then
-	echo "The template's starter page is still here. Build the app's own home page in its place, as AGENTS.md says (\"The starter page\"):"
+	echo "The template's starter page is still here. Build the project's own home page in its place, as AGENTS.md says (\"The starter page\"):"
 	echo "$found"
 	exit 1
 fi

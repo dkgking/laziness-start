@@ -13,7 +13,7 @@ A server-rendered web app:
 
 ## The starter page
 
-`src/routes/{-$locale}/index.tsx` is the template's **starter page**: a note to the app's owner, marked `laziness:starter` at its top. It is not part of the app. **In the first round that builds the user's app, replace the whole file** with the app's own home screen (keep the route, `/`), and set `siteName` in `src/libs/site.ts`. `bun run verify` fails while any file still holds the marker (`bun run check:starter`), and Studio runs the same check when you end: it hands the result back to you until the marker is gone.
+`src/routes/{-$locale}/index.tsx` is the template's **starter page**: a note to the app's owner, marked `laziness:starter` at its top. It is not part of the app. **In the first round that builds the user's app, replace the whole file** with the app's own home screen (keep the route, `/`), and set `siteName` in `src/libs/site.ts`. `bun run verify` fails while any file still holds the marker, outside `*.md` and the tool and build folders (`bun run check:starter`), and Studio runs the same check when you end: it hands the result back to you until the marker is gone.
 
 Nothing else in the template is an example: the header, footer, `NotFound`, `ErrorPage`, and the tokens in `src/styles.css` are the frame every app keeps.
 
@@ -75,7 +75,7 @@ src/
       index.tsx           # home: the starter page until the first round replaces it
   server/                 # server functions (createServerFn), one file per feature; made with the first one
   layouts/AppLayout.tsx   # header, nav, language switcher (shown with 2+ locales), footer
-  components/             # NotFound and ErrorPage (the router's defaults), ui.tsx (buttons, Card)
+  components/             # NotFound and ErrorPage (the router's defaults), ui.tsx (buttons, Card), LazinessMark (the footer's mark)
   libs/
     locales.ts            # locale list (framework-free)
     i18n.ts               # Lingui + router integration (LocalizedLink, useLocale, …)
