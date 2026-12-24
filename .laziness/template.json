@@ -1,6 +1,6 @@
 {
 	"name": "React Start app",
-	"description": "A server-rendered TanStack Start app for anything with data: typed server functions with zod, Tailwind CSS, and translations ready for more languages. The demo is removed when your app is built. Deploys to Node, Vercel, Netlify, or Cloudflare.",
+	"description": "A server-rendered TanStack Start app for anything with data: typed server functions with zod, Tailwind CSS, and translations ready for more languages. Starts from one page that your first request replaces. Deploys to Node, Vercel, Netlify, or Cloudflare.",
 	"image": ".laziness/cover.png",
 	"tags": [
 		"app",
@@ -71,12 +71,14 @@
 	},
 	"brief": {
 		"expand": [
-			"The todo example and the demo home page removed in this round with the remove-example skill.",
-			"Each page as a route under src/routes/{-$locale}/, with what it loads and what it lets the user do; data read and saved through server functions in src/server/, their input checked with zod (the add-server-function skill).",
+			"The starter page (src/routes/{-$locale}/index.tsx, marked laziness:starter) replaced in this round by the app's own home screen, and siteName set in src/libs/site.ts.",
+			"Every screen the app needs, from AGENTS.md (\"The pages of an app\"): one per task the user names, a list and a detail where it keeps records, a form for each thing it saves, Settings when it has preferences; each a route under src/routes/{-$locale}/ with its loading, empty, and error states, and a nav link when it is a top-level page.",
+			"Data read and saved through server functions in src/server/, their input checked with zod (the add-server-function skill).",
 			"Each page's title and description through seo(), and every visible word through Lingui."
 		],
 		"gaps": [
-			"The todo example removed with the remove-example skill.",
+			"The starter page replaced: bun run check:starter passes.",
+			"Every page of the brief built, with its link in navItems.",
 			"Every visible word through Lingui, even when the spec writes it in code."
 		]
 	}

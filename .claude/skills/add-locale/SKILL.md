@@ -9,7 +9,7 @@ The app ships in English only. Add a language only when the user asks for it.
 
 Locale codes must be **exactly two lowercase letters** (`vi`, `fr`, `ja`). The URL prefix matcher in `@dkgking/lingui-start` only accepts `/[a-z]{2}/`, so `zh-TW` or `pt-BR` will not route. If two variants of one language are needed, that needs a library change first: stop and say so.
 
-The default locale (`en`) has no URL prefix and its catalog is the Lingui source. Every other locale is served under its prefix (`/vi`, `/vi/todos`).
+The default locale (`en`) has no URL prefix and its catalog is the Lingui source. Every other locale is served under its prefix (`/vi`, `/vi/about`).
 
 ## Add a locale (example: `vi`)
 
@@ -34,6 +34,6 @@ bun run i18n:check        # every catalog complete
 bun run verify
 ```
 
-Then open `/vi` and `/vi/todos`: the text is translated, `<html lang>` is `vi`, and the language switcher moves between `/todos` and `/vi/todos`. `/en/todos` redirects to `/todos`.
+Then open `/vi` and another page under it (`/vi/about`): the text is translated, `<html lang>` is `vi`, and the language switcher moves between `/about` and `/vi/about`. `/en/about` redirects to `/about`.
 
 Note: `Intl` formats dates per locale (`formatDate` in `src/libs/intl.ts`). For example, `th` uses the Buddhist calendar year by default. To force Gregorian, pass a locale such as `th-TH-u-ca-gregory`.

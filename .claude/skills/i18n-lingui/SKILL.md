@@ -65,7 +65,7 @@ import { msg } from "@lingui/core/macro";
 
 const navItems = [
 	{ to: "/", label: msg({ id: "Home" }) },
-	{ to: "/todos", label: msg({ id: "Todos" }) },
+	{ to: "/projects", label: msg({ id: "Projects" }) },
 ] satisfies { to: string; label: MessageDescriptor }[];
 
 // render, with a stable, untranslated key:
@@ -80,7 +80,7 @@ For maps keyed by a domain union, use `satisfies Record<Union, MessageDescriptor
 export const statusLabels = {
 	open: msg({ id: "Open" }),
 	done: msg({ id: "Done" }),
-} satisfies Record<TodoStatus, MessageDescriptor>;
+} satisfies Record<ProjectStatus, MessageDescriptor>;
 ```
 
 - A list used by one component stays at the top of that component's file. Shared label maps go in a `labels.ts` next to the feature.
@@ -108,7 +108,7 @@ formatPercent(i18n.locale, 0.024, { maximumFractionDigits: 1 });      // ratio i
 
 ## Rule 5: what is not translated
 
-- What users type (todo titles and other stored data): it is shown as it was written.
+- What users type (names, notes, and other stored data): it is shown as it was written.
 - Brand and product names (`TanStack Start`, `GitHub`), identifiers, file paths and URLs. Pass them as placeholder values (`{file}`) rather than leaving them inside the sentence when they might change.
 - `nativeName` in the language switcher: it is already written in the target language.
 
@@ -118,7 +118,7 @@ Route `head` runs outside React, so use the router context:
 
 ```ts
 head: ({ match }) => ({
-	meta: [{ title: match.context.i18n._("Todos") }],
+	meta: [{ title: match.context.i18n._("Projects") }],
 }),
 ```
 
@@ -126,7 +126,7 @@ Server functions and other non-React code receive the locale (or an `I18n` insta
 
 ## Rule 7: locale-aware navigation
 
-- Internal links use `LocalizedLink` from `#/libs/i18n` (same props as `Link`, `to` without the locale prefix): `<LocalizedLink to="/todos">`. Its `to` is typed as `string`, so check that the route exists.
+- Internal links use `LocalizedLink` from `#/libs/i18n` (same props as `Link`, `to` without the locale prefix): `<LocalizedLink to="/projects">`. Its `to` is typed as `string`, so check that the route exists.
 - Switch language with `useLocale().switchLocale(code)` and list options from `locales`.
 - Loaders read the locale from `context.locale` (URL-derived), never from the cookie.
 

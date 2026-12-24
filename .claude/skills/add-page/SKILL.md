@@ -24,7 +24,7 @@ function AboutPage() {
 	const { i18n } = useLingui();
 	return (
 		<AppLayout>
-			<h1 className="text-4xl font-bold">{i18n._("About us")}</h1>
+			<h1 className="text-4xl">{i18n._("About us")}</h1>
 		</AppLayout>
 	);
 }
@@ -34,18 +34,18 @@ The string passed to `createFileRoute` must match the file path. The Vite plugin
 
 ## 2. Data (optional)
 
-Load data in a `loader` through a server function (the `add-server-function` skill). The todo example (`src/routes/{-$locale}/todos.tsx`, until it is removed) looks like this:
+Load data in a `loader` through a server function (the `add-server-function` skill, which has a complete list page to copy):
 
 ```tsx
-import { listTodos } from "#/server/todos";
+import { listProjects } from "#/server/projects";
 
-export const Route = createFileRoute("/{-$locale}/todos")({
-	loader: () => listTodos(),
-	component: TodosPage,
+export const Route = createFileRoute("/{-$locale}/projects/")({
+	loader: () => listProjects(),
+	component: ProjectsPage,
 });
 
-function TodosPage() {
-	const todos = Route.useLoaderData();
+function ProjectsPage() {
+	const projects = Route.useLoaderData();
 	// ...
 }
 ```
@@ -75,7 +75,7 @@ Add an entry to `navItems` in `src/layouts/AppLayout.tsx`. Labels are module-lev
 ```tsx
 const navItems = [
 	{ to: "/", label: msg({ id: "Home" }) },
-	{ to: "/todos", label: msg({ id: "Todos" }) },
+	{ to: "/projects", label: msg({ id: "Projects" }) },
 	{ to: "/about", label: msg({ id: "About" }) },
 ] satisfies { to: string; label: MessageDescriptor }[];
 ```

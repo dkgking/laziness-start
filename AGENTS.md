@@ -11,11 +11,31 @@ A server-rendered web app:
 - **Lingui** for every visible string, through `@dkgking/lingui-start` (language in the URL); **English only** until the user asks for more
 - **Tailwind CSS v4**, **zod**, **Biome**, **bun**
 
-`src/routes/{-$locale}/todos.tsx` with `src/server/todos.ts` is the example to copy: a loader, a form, and server functions with zod-checked input.
+## The starter page
 
-## The example is not the app
+`src/routes/{-$locale}/index.tsx` is the template's **starter page**: a note to the app's owner, marked `laziness:starter` at its top. It is not part of the app. **In the first round that builds the user's app, replace the whole file** with the app's own home screen (keep the route, `/`), and set `siteName` in `src/libs/site.ts`. `bun run verify` fails while any file still holds the marker (`bun run check:starter`), and Studio runs the same check when you end: it hands the result back to you until the marker is gone.
 
-The todo page, its nav link, the home page button and the demo home page text only show the patterns. **In the first round that builds the user's app, remove them** with `.claude/skills/remove-example/SKILL.md` (unless the user asked for a todo list), and make `/` the user's own page. Never hand back an app that still has template pages, links or text.
+Nothing else in the template is an example: the header, footer, `NotFound`, `ErrorPage`, and the tokens in `src/styles.css` are the frame every app keeps.
+
+## The pages of an app
+
+Build the screens the request needs, never a page the user did not ask for and the app does not need. Name every one in the first round's plan before you start.
+
+| Page | Route file | When |
+| --- | --- | --- |
+| Home: the app's main screen or a short front page | `src/routes/{-$locale}/index.tsx` | always (it replaces the starter) |
+| One screen per task the user names | `src/routes/{-$locale}/<task>.tsx` | always |
+| A list of records | `src/routes/{-$locale}/<things>/index.tsx` | when the app keeps records |
+| A record's detail | `src/routes/{-$locale}/<things>/$id.tsx` | when a record has more than a row shows |
+| A form for each thing it saves | on the list page, or `<things>/new.tsx` | when users add or change data |
+| Settings | `src/routes/{-$locale}/settings.tsx` | when the app has preferences |
+| Not found, error | `src/components/NotFound.tsx`, `ErrorPage.tsx` | already there |
+
+Every screen with data has its loading, empty, and error states, a title and description through `seo()`, and a link in `navItems` (`src/layouts/AppLayout.tsx`) when it is a top-level page. A complete list page with a form and server functions, to copy: `.claude/skills/add-server-function/SKILL.md` ("A complete list page").
+
+## The look
+
+The tokens in `src/styles.css` (`@theme`) are the app's colours, fonts, and radii, light and dark: `bg-background`, `bg-card`, `bg-muted`, `text-foreground`, `text-subtle`, `border-border`, `bg-primary` / `text-primary-foreground`, `text-primary-strong`, `text-danger`, `rounded-card`, `rounded-field`. Use them, never raw colours. Buttons: `buttonClass("primary" | "strong" | "quiet")` and cards: `Card`, both in `src/components/ui.tsx`. Inputs, selects, and textareas already have one field style, with their own border token (`border-field-border`, strong enough to see). Change the look by changing the tokens (the user's colours, fonts), not class by class. The footer's "Made with Laziness" line stays unless the user asks to take it away; then set `MADE_WITH_LAZINESS = false` in `src/libs/site.ts`.
 
 ## Working in Web Studio
 
@@ -39,8 +59,8 @@ The todo page, its nav link, the home page button and the demo home page text on
 | Fail if any translation is missing | `bun run i18n:check` |
 | Production build | `bun run build` |
 | Run the production build (not in Web Studio) | `PORT=3000 bun run start` |
-
-| Every check above, then the build | `bun run verify` |
+| Fail while the starter page is still here | `bun run check:starter` |
+| The starter check, the build (it writes `src/routeTree.gen.ts`, which the type check reads), then every check above | `bun run verify` |
 
 **Before you say a change is done**, run `bun run verify` once, at the end (not after every file), and fix what it reports.
 
@@ -52,21 +72,21 @@ src/
     __root.tsx            # html shell, head
     {-$locale}/           # every page lives here (optional locale prefix)
       route.tsx           # validates the locale, puts it in context
-      index.tsx           # home
-      todos.tsx           # example: loader + form + server functions
-  server/                 # server functions (createServerFn), one file per feature
-  layouts/AppLayout.tsx   # header, nav, language switcher (shown with 2+ locales)
-  components/             # NotFound and ErrorPage (the router's defaults), shared UI
+      index.tsx           # home: the starter page until the first round replaces it
+  server/                 # server functions (createServerFn), one file per feature; made with the first one
+  layouts/AppLayout.tsx   # header, nav, language switcher (shown with 2+ locales), footer
+  components/             # NotFound and ErrorPage (the router's defaults), ui.tsx (buttons, Card)
   libs/
     locales.ts            # locale list (framework-free)
     i18n.ts               # Lingui + router integration (LocalizedLink, useLocale, …)
     intl.ts               # number and date formatting
-    seo.ts, site.ts       # seo() for each page's head; site name and address (VITE_SITE_URL)
+    seo.ts, site.ts       # seo() for each page's head; site name, address (VITE_SITE_URL), MADE_WITH_LAZINESS
   locales/<locale>.json   # Lingui catalogs (en.json is the source)
   server.tsx              # server entry: /en/... → / redirects
   start.ts                # request middleware (CSRF for server functions, locale cookie)
+  styles.css              # Tailwind and the design tokens (light and dark)
 public/                   # static files (favicon.svg)
-.laziness/                # Web Studio: preview command and template card
+.laziness/                # Web Studio: preview command, template card, check-starter.sh
 ```
 
 ## Rules
@@ -84,15 +104,18 @@ Step-by-step guides in `.claude/skills/` (also at `.agents/skills/`, the same fo
 
 | Task | Guide |
 |---|---|
-| Remove the todo example and demo text (first round) | `.claude/skills/remove-example/SKILL.md` |
 | Add a page / route | `.claude/skills/add-page/SKILL.md` |
 | Read or change data on the server | `.claude/skills/add-server-function/SKILL.md` |
 | Add or remove a language | `.claude/skills/add-locale/SKILL.md` |
 | UI text and translations (house rules) | `.claude/skills/i18n-lingui/SKILL.md` |
 | Client-side global state (Zustand) | `.claude/skills/zustand-store/SKILL.md` |
 | Deploy (Node, Vercel, Netlify, Cloudflare) | `.claude/skills/deploy/SKILL.md` |
-| Review React code for speed (waterfalls, bundle size, re-renders) | `.claude/skills/vercel-react-best-practices/SKILL.md` |
-| Shape components (compound components, variants, context) | `.claude/skills/vercel-composition-patterns/SKILL.md` |
 | Review the UI (accessibility, forms, focus, motion) | `.claude/skills/web-design-guidelines/SKILL.md` |
 
-The three Vercel guides above are general advice: this project's rules (`.claude/rules/`) and its own guides win where they differ. The rules that do not fit this project were taken out of the copy (hand-written `memo` under the React Compiler, Next.js-only APIs: its `NOTICE.md` lists them). Never add a library a rule names (SWR, `better-all`, `lru-cache`) when the project has none.
+## React
+
+- The React Compiler memoizes: never write `useMemo`, `useCallback`, or `memo`; never write to a ref (`ref.current`) or read `Date.now()` / `Math.random()` during render.
+- Load a page's data in its `loader`, never in `useEffect`. Start independent reads together (`Promise.all`), not one after another.
+- Keep state where it is used; derive what can be derived instead of storing it. Server data lives in the loader, never copied into state or a store.
+- A component takes plain props; split one that does two jobs. Pass a variant as a prop (`look="quiet"`), not a boolean per style.
+- Import from the file that defines a thing, not from a barrel. Add no library the project does not have unless the task needs it.

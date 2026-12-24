@@ -20,7 +20,7 @@ Only client-owned UI state. Before creating a store, check this table:
 
 | State | Where it lives |
 | --- | --- |
-| Todos and anything else from the server | Route `loader` → server function in `src/server/`. Read with `Route.useLoaderData()`; never copied into a store. |
+| Records and anything else from the server | Route `loader` → server function in `src/server/`. Read with `Route.useLoaderData()`; never copied into a store. |
 | Anything that should survive a shared link, reload or back button: locale, current page, filters, search, pagination | Router params / search params (locale is the `{-$locale}` segment) |
 | State used by one component or one subtree | `useState` / props / context |
 | Open overlay or mobile menu, panel visibility, unsent form drafts, local upload progress, UI preferences | **Zustand** |
