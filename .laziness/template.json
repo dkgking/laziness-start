@@ -28,16 +28,16 @@
 						"description": "Add more later by asking"
 					},
 					{
+						"label": "Japanese",
+						"description": "ja"
+					},
+					{
 						"label": "Spanish",
 						"description": "es"
 					},
 					{
 						"label": "French",
 						"description": "fr"
-					},
-					{
-						"label": "German",
-						"description": "de"
 					}
 				]
 			},
@@ -53,8 +53,8 @@
 						"description": "zh"
 					},
 					{
-						"label": "Japanese",
-						"description": "ja"
+						"label": "German",
+						"description": "de"
 					},
 					{
 						"label": "Korean",

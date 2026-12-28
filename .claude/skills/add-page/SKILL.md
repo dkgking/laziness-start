@@ -5,7 +5,7 @@ description: Add a new page/route to this TanStack Start app (under src/routes/{
 
 # Add a page
 
-Every page lives under `src/routes/{-$locale}/`, so it works at `/about` and, once the app has other languages, at `/vi/about`.
+Every page lives under `src/routes/{-$locale}/`, so it works at `/about` and, once the app has other languages, at `/ja/about`.
 
 ## 1. Create the route file
 

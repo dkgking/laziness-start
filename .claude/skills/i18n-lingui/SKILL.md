@@ -14,7 +14,7 @@ The setup already exists. Do not re-create it:
 - `src/libs/locales.ts` holds the locale list (`code`, `name`, `nativeName`), `Locale`, `defaultLocale` (`"en"`) and `isLocale`. It is framework-free.
 - `src/libs/i18n.ts` holds the `createLinguiStart` config and exports `useLocale`, `LocalizedLink`, `localizePath`, `isValidLocale`, `routerWithI18n`, `ensureLocale`, and re-exports from `locales.ts`.
 - `routerWithI18n` wraps the router in `I18nProvider`, so `useLingui()` works in every route component, including `notFoundComponent`.
-- Routes live under `src/routes/{-$locale}/`. English has no prefix (`/`); any other locale is prefixed (`/vi/...`). `{-$locale}/route.tsx` rejects unknown locales with `notFound()` and keeps i18n in sync with the URL.
+- Routes live under `src/routes/{-$locale}/`. English has no prefix (`/`); any other locale is prefixed (`/ja/...`). `{-$locale}/route.tsx` rejects unknown locales with `notFound()` and keeps i18n in sync with the URL.
 - The app ships in English only: `src/locales/en.json` is the source catalog and the only one. Another language is added only when the user asks for it (the `add-locale` skill), and then has its own `src/locales/<code>.json`. Catalogs use the minimal JSON format, and **the message ID is the English source text**.
 - Even with English alone, every visible string goes through Lingui, so a language can be added later without touching components.
 
@@ -137,7 +137,7 @@ From the repo root:
 1. Run `bun run i18n:extract`. It adds new IDs to every catalog and removes unused ones (`--clean`). Its table shows the "Missing" count per locale.
 2. When the app has other locales, fill every new key in each `src/locales/<code>.json` except `en.json`. An empty value means untranslated, and the UI then falls back to English. Keep placeholders exactly as they are (`{count}`), and keep nav and button labels short.
 3. Run `bun run i18n:check`. It exits 1 if any translation is missing.
-4. With other locales, check each in the browser (`/vi/...`): the text, the date formats, and the layout with longer or wider strings.
+4. With other locales, check each in the browser (`/ja/...`): the text, the date formats, and the layout with longer or wider strings.
 
 Do not edit IDs in the catalogs by hand. Change the English literal in code and re-extract. Changing an English string creates a new ID, so its translations must be redone in every catalog.
 
